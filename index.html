@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Claudegram - Control Claude Code from Telegram</title>
-    <meta name="description" content="A powerful bridge connecting Claude Code terminal sessions to Telegram with full PTY support.">
+    <meta name="description" content="Control Claude Code from Telegram with full computer access, real-time progress updates, and security prompts.">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +50,8 @@
                 </div>
                 <h1>Control Claude Code<br>from <span class="highlight">Telegram</span></h1>
                 <p class="hero-description">
-                    A powerful bridge that connects your Claude Code terminal to Telegram.
-                    Full PTY support, native commands, image sharing, and screenshots.
+                    A powerful bridge that connects Claude Code to Telegram with full computer access.
+                    Real-time progress updates, direct shell commands, and configurable security prompts.
                 </p>
                 <div class="hero-buttons">
                     <a href="#installation" class="btn btn-primary">
@@ -129,8 +129,8 @@
                             <path d="M6 8h.01M9 8h.01M6 12h12M6 16h8"/>
                         </svg>
                     </div>
-                    <h3>Full PTY Support</h3>
-                    <p>Real pseudo-terminal connection. Interactive prompts, ANSI colors, progress indicators.</p>
+                    <h3>Full Computer Access</h3>
+                    <p>Claude can read/write files, execute commands, and interact with your system.</p>
                 </div>
                 <div class="feature-card fade-in-up delay-2">
                     <div class="feature-icon">
@@ -138,8 +138,8 @@
                             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
                         </svg>
                     </div>
-                    <h3>Native Commands</h3>
-                    <p>All Claude slash commands forwarded verbatim. No re-implementation, no limitations.</p>
+                    <h3>Real-time Progress</h3>
+                    <p>See what Claude is doing live: reading files, running commands, searching code.</p>
                 </div>
                 <div class="feature-card fade-in-up delay-3">
                     <div class="feature-icon">
@@ -169,17 +169,17 @@
                             <path d="M7 11V7a5 5 0 0110 0v4"/>
                         </svg>
                     </div>
-                    <h3>Secure Access</h3>
-                    <p>User ID whitelist ensures only authorized users can access your Claude sessions.</p>
+                    <h3>Security Prompts</h3>
+                    <p>Configurable system prompt to require confirmation before destructive operations.</p>
                 </div>
                 <div class="feature-card fade-in-up delay-6">
                     <div class="feature-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                            <path d="M4 17l6-6-6-6M12 19h8"/>
                         </svg>
                     </div>
-                    <h3>Minimal Setup</h3>
-                    <p>No database, no web UI, no cloud dependency. Just one process, instant setup.</p>
+                    <h3>Direct Shell Access</h3>
+                    <p>Execute commands directly via /cmd without going through Claude.</p>
                 </div>
             </div>
         </div>
@@ -256,9 +256,9 @@
                         <h4>Claudegram</h4>
                     </div>
                     <ul>
-                        <li>PTY session management</li>
-                        <li>Screenshot capture</li>
-                        <li>Access control</li>
+                        <li>SDK streaming interface</li>
+                        <li>Progress updates</li>
+                        <li>Security prompts</li>
                     </ul>
                 </div>
                 <div class="arch-detail">
@@ -469,11 +469,11 @@ export ALLOWED_USER_IDS="your-user-id"</code>
                                 <td><span class="required">Yes</span></td>
                             </tr>
                             <tr>
-                                <td><code>SCREENSHOT_OUTPUT_DIR</code></td>
+                                <td><code>SYSTEM_PROMPT_FILE</code></td>
                                 <td><span class="optional">No</span></td>
                             </tr>
                             <tr>
-                                <td><code>INPUT_IMAGE_DIR</code></td>
+                                <td><code>SCREENSHOT_OUTPUT_DIR</code></td>
                                 <td><span class="optional">No</span></td>
                             </tr>
                             <tr>
@@ -504,11 +504,15 @@ export ALLOWED_USER_IDS="your-user-id"</code>
                             <span>List displays or capture</span>
                         </div>
                         <div class="command">
+                            <code>/cmd</code>
+                            <span>Execute shell command directly</span>
+                        </div>
+                        <div class="command">
                             <code>/kill</code>
                             <span>Terminate session</span>
                         </div>
                     </div>
-                    <p class="docs-note">All other messages are forwarded directly to Claude Code.</p>
+                    <p class="docs-note">All other messages are sent to Claude Code.</p>
                 </div>
                 <div class="docs-card fade-in-up delay-3">
                     <div class="docs-card-header">
@@ -536,9 +540,9 @@ export ALLOWED_USER_IDS="your-user-id"</code>
                     </div>
                     <ul class="docs-list">
                         <li>Use /start to create session</li>
-                        <li>Context retained within session</li>
+                        <li>Context retained via --resume</li>
                         <li>3 hour idle timeout</li>
-                        <li>New sessions start fresh</li>
+                        <li>/kill terminates running processes</li>
                     </ul>
                 </div>
             </div>
