@@ -8,21 +8,26 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="gradient-bg"></div>
+
     <nav class="navbar">
         <div class="container nav-content">
             <a href="#" class="logo">
-                <span class="logo-icon">⌘</span>
+                <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                </svg>
                 <span>Claudegram</span>
             </a>
             <div class="nav-links">
                 <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
                 <a href="#installation">Install</a>
                 <a href="#docs">Docs</a>
                 <a href="https://github.com/Nicolas-Arsenault/claudegram" class="btn btn-outline" target="_blank">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                     </svg>
                     GitHub
@@ -38,44 +43,70 @@
 
     <header class="hero">
         <div class="container">
-            <div class="hero-content">
-                <div class="badge">Open Source</div>
+            <div class="hero-content fade-in-up">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    Open Source
+                </div>
                 <h1>Control Claude Code<br>from <span class="highlight">Telegram</span></h1>
                 <p class="hero-description">
                     A powerful bridge that connects your Claude Code terminal to Telegram.
-                    Full PTY support, native commands, image sharing, and screenshots — all from your phone.
+                    Full PTY support, native commands, image sharing, and screenshots.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#installation" class="btn btn-primary">Get Started</a>
+                    <a href="#installation" class="btn btn-primary">
+                        Get Started
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
                     <a href="https://github.com/Nicolas-Arsenault/claudegram" class="btn btn-secondary" target="_blank">
                         View on GitHub
                     </a>
                 </div>
             </div>
-            <div class="hero-visual">
+            <div class="hero-visual fade-in-up delay-1">
                 <div class="devices-container">
                     <div class="terminal-window">
                         <div class="terminal-header">
-                            <span class="terminal-dot red"></span>
-                            <span class="terminal-dot yellow"></span>
-                            <span class="terminal-dot green"></span>
+                            <div class="terminal-dots">
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-dot"></span>
+                            </div>
                             <span class="terminal-title">claudegram</span>
+                            <div class="terminal-dots invisible">
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-dot"></span>
+                            </div>
                         </div>
                         <div class="terminal-body">
-                            <div class="terminal-line">
-                                <span class="prompt">$</span> claudegram start
+                            <div class="terminal-line typing-1">
+                                <span class="prompt">$</span>
+                                <span class="command">claudegram start</span>
                             </div>
-                            <div class="terminal-line output">
-                                <span class="success">✓</span> Configuration loaded
+                            <div class="terminal-line output typing-2">
+                                <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M20 6L9 17l-5-5"/>
+                                </svg>
+                                <span>Configuration loaded</span>
                             </div>
-                            <div class="terminal-line output">
-                                <span class="success">✓</span> Telegram bot connected
+                            <div class="terminal-line output typing-3">
+                                <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M20 6L9 17l-5-5"/>
+                                </svg>
+                                <span>Telegram bot connected</span>
                             </div>
-                            <div class="terminal-line output">
-                                <span class="success">✓</span> Claude Code session ready
+                            <div class="terminal-line output typing-4">
+                                <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M20 6L9 17l-5-5"/>
+                                </svg>
+                                <span>Claude Code session ready</span>
                             </div>
-                            <div class="terminal-line output dim">
-                                Waiting for messages...
+                            <div class="terminal-line output dim typing-5">
+                                <span class="cursor-blink">_</span>
+                                <span>Waiting for messages...</span>
                             </div>
                         </div>
                     </div>
@@ -85,7 +116,9 @@
                             <div class="iphone-screen">
                                 <div class="telegram-app">
                                     <div class="telegram-header">
-                                        <div class="telegram-back">‹</div>
+                                        <svg class="telegram-back" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M15 18l-6-6 6-6"/>
+                                        </svg>
                                         <div class="telegram-avatar">C</div>
                                         <div class="telegram-info">
                                             <div class="telegram-name">Claudegram</div>
@@ -93,26 +126,30 @@
                                         </div>
                                     </div>
                                     <div class="telegram-messages">
-                                        <div class="message sent">
+                                        <div class="message sent msg-1">
                                             <div class="message-text">/start</div>
                                             <div class="message-time">09:41</div>
                                         </div>
-                                        <div class="message received">
+                                        <div class="message received msg-2">
                                             <div class="message-text">Claudegram ready! Send any message to Claude.</div>
                                             <div class="message-time">09:41</div>
                                         </div>
-                                        <div class="message sent">
-                                            <div class="message-text">Create a Python script that prints hello world</div>
+                                        <div class="message sent msg-3">
+                                            <div class="message-text">Create a hello world script</div>
                                             <div class="message-time">09:42</div>
                                         </div>
-                                        <div class="message received">
-                                            <div class="message-text">I'll create that for you.<br><br><code>print("Hello, World!")</code><br><br>Done! File saved.</div>
+                                        <div class="message received msg-4">
+                                            <div class="message-text">Done!<br><code>print("Hello!")</code></div>
                                             <div class="message-time">09:42</div>
                                         </div>
                                     </div>
                                     <div class="telegram-input">
                                         <div class="input-field">Message</div>
-                                        <div class="input-send">↑</div>
+                                        <div class="input-send">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                                            </svg>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -121,42 +158,73 @@
                 </div>
             </div>
         </div>
+        <div class="hero-glow"></div>
     </header>
 
     <section id="features" class="features">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header fade-in-up">
+                <span class="section-tag">Features</span>
                 <h2>Everything you need</h2>
                 <p>Full terminal fidelity with the convenience of Telegram</p>
             </div>
             <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">⌨️</div>
+                <div class="feature-card fade-in-up delay-1">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="M6 8h.01M9 8h.01M6 12h12M6 16h8"/>
+                        </svg>
+                    </div>
                     <h3>Full PTY Support</h3>
-                    <p>Real pseudo-terminal connection. Interactive prompts, ANSI colors, progress indicators — everything works.</p>
+                    <p>Real pseudo-terminal connection. Interactive prompts, ANSI colors, progress indicators.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
+                <div class="feature-card fade-in-up delay-2">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
                     <h3>Native Commands</h3>
                     <p>All Claude slash commands forwarded verbatim. No re-implementation, no limitations.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🖼️</div>
+                <div class="feature-card fade-in-up delay-3">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="M21 15l-5-5L5 21"/>
+                        </svg>
+                    </div>
                     <h3>Image Input</h3>
-                    <p>Send images from Telegram directly to Claude. Perfect for UI reviews and visual debugging.</p>
+                    <p>Send images from Telegram directly to Claude. Perfect for UI reviews and debugging.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📸</div>
+                <div class="feature-card fade-in-up delay-4">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+                            <circle cx="12" cy="13" r="4"/>
+                        </svg>
+                    </div>
                     <h3>Screenshots</h3>
-                    <p>Capture your screen remotely and receive it in Telegram. Multi-display support included.</p>
+                    <p>Capture your screen remotely and receive it in Telegram. Multi-display support.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
+                <div class="feature-card fade-in-up delay-5">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="11" width="18" height="11" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        </svg>
+                    </div>
                     <h3>Secure Access</h3>
                     <p>User ID whitelist ensures only authorized users can access your Claude sessions.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🚀</div>
+                <div class="feature-card fade-in-up delay-6">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                        </svg>
+                    </div>
                     <h3>Minimal Setup</h3>
                     <p>No database, no web UI, no cloud dependency. Just one process, instant setup.</p>
                 </div>
@@ -164,31 +232,63 @@
         </div>
     </section>
 
-    <section class="architecture">
+    <section id="how-it-works" class="architecture">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header fade-in-up">
+                <span class="section-tag">Architecture</span>
                 <h2>How it works</h2>
-                <p>Simple, transparent architecture</p>
+                <p>Simple, transparent data flow</p>
             </div>
-            <div class="architecture-diagram">
-                <div class="arch-node">
-                    <div class="arch-icon">📱</div>
-                    <div class="arch-label">Telegram</div>
-                </div>
-                <div class="arch-arrow">→</div>
-                <div class="arch-node highlight">
-                    <div class="arch-icon">⌘</div>
-                    <div class="arch-label">Claudegram</div>
-                </div>
-                <div class="arch-arrow">→</div>
-                <div class="arch-node">
-                    <div class="arch-icon">💻</div>
-                    <div class="arch-label">Claude Code</div>
+            <div class="architecture-visual fade-in-up delay-1">
+                <div class="arch-flow">
+                    <div class="arch-node">
+                        <div class="arch-node-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                                <path d="M12 18h.01"/>
+                            </svg>
+                        </div>
+                        <div class="arch-node-label">Telegram</div>
+                        <div class="arch-node-sub">Your phone</div>
+                    </div>
+                    <div class="arch-connector">
+                        <div class="arch-line"></div>
+                        <div class="arch-pulse"></div>
+                    </div>
+                    <div class="arch-node center">
+                        <div class="arch-node-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                            </svg>
+                        </div>
+                        <div class="arch-node-label">Claudegram</div>
+                        <div class="arch-node-sub">Bridge</div>
+                    </div>
+                    <div class="arch-connector">
+                        <div class="arch-line"></div>
+                        <div class="arch-pulse delay"></div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <path d="M8 21h8M12 17v4"/>
+                            </svg>
+                        </div>
+                        <div class="arch-node-label">Claude Code</div>
+                        <div class="arch-node-sub">Your machine</div>
+                    </div>
                 </div>
             </div>
-            <div class="architecture-details">
+            <div class="architecture-details fade-in-up delay-2">
                 <div class="arch-detail">
-                    <h4>Telegram acts as:</h4>
+                    <div class="arch-detail-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="5" y="2" width="14" height="20" rx="2"/>
+                            <path d="M12 18h.01"/>
+                        </svg>
+                        <h4>Telegram</h4>
+                    </div>
                     <ul>
                         <li>Remote keyboard</li>
                         <li>Terminal output viewer</li>
@@ -196,7 +296,12 @@
                     </ul>
                 </div>
                 <div class="arch-detail">
-                    <h4>Claudegram provides:</h4>
+                    <div class="arch-detail-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                        </svg>
+                        <h4>Claudegram</h4>
+                    </div>
                     <ul>
                         <li>PTY session management</li>
                         <li>Screenshot capture</li>
@@ -204,9 +309,15 @@
                     </ul>
                 </div>
                 <div class="arch-detail">
-                    <h4>Claude Code runs:</h4>
+                    <div class="arch-detail-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                        <h4>Claude Code</h4>
+                    </div>
                     <ul>
-                        <li>Unchanged</li>
+                        <li>Runs unchanged</li>
                         <li>Full functionality</li>
                         <li>Native experience</li>
                     </ul>
@@ -217,49 +328,70 @@
 
     <section id="installation" class="installation">
         <div class="container">
-            <div class="section-header">
-                <h2>Installation</h2>
-                <p>Up and running in minutes</p>
+            <div class="section-header fade-in-up">
+                <span class="section-tag">Installation</span>
+                <h2>Get started in minutes</h2>
+                <p>Four simple steps to remote Claude access</p>
             </div>
             <div class="install-steps">
-                <div class="install-step">
-                    <div class="step-number">1</div>
+                <div class="install-step fade-in-up delay-1">
+                    <div class="step-number"><span>1</span></div>
                     <div class="step-content">
                         <h3>Clone the repository</h3>
                         <div class="code-block">
                             <code>git clone https://github.com/Nicolas-Arsenault/claudegram.git</code>
-                            <button class="copy-btn" data-copy="git clone https://github.com/Nicolas-Arsenault/claudegram.git">Copy</button>
+                            <button class="copy-btn" data-copy="git clone https://github.com/Nicolas-Arsenault/claudegram.git">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                </svg>
+                            </button>
                         </div>
                     </div>
                 </div>
-                <div class="install-step">
-                    <div class="step-number">2</div>
+                <div class="install-step fade-in-up delay-2">
+                    <div class="step-number"><span>2</span></div>
                     <div class="step-content">
                         <h3>Install dependencies</h3>
                         <div class="code-block">
                             <code>cd claudegram && npm install</code>
-                            <button class="copy-btn" data-copy="cd claudegram && npm install">Copy</button>
+                            <button class="copy-btn" data-copy="cd claudegram && npm install">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                </svg>
+                            </button>
                         </div>
                     </div>
                 </div>
-                <div class="install-step">
-                    <div class="step-number">3</div>
+                <div class="install-step fade-in-up delay-3">
+                    <div class="step-number"><span>3</span></div>
                     <div class="step-content">
                         <h3>Configure environment</h3>
                         <div class="code-block">
                             <code>export TELEGRAM_BOT_TOKEN="your-token"
 export ALLOWED_USER_IDS="your-user-id"</code>
-                            <button class="copy-btn" data-copy='export TELEGRAM_BOT_TOKEN="your-token"&#10;export ALLOWED_USER_IDS="your-user-id"'>Copy</button>
+                            <button class="copy-btn" data-copy='export TELEGRAM_BOT_TOKEN="your-token"&#10;export ALLOWED_USER_IDS="your-user-id"'>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                </svg>
+                            </button>
                         </div>
                     </div>
                 </div>
-                <div class="install-step">
-                    <div class="step-number">4</div>
+                <div class="install-step fade-in-up delay-4">
+                    <div class="step-number"><span>4</span></div>
                     <div class="step-content">
                         <h3>Build and start</h3>
                         <div class="code-block">
                             <code>npm run build && npm start</code>
-                            <button class="copy-btn" data-copy="npm run build && npm start">Copy</button>
+                            <button class="copy-btn" data-copy="npm run build && npm start">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                </svg>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -269,88 +401,107 @@ export ALLOWED_USER_IDS="your-user-id"</code>
 
     <section id="docs" class="docs">
         <div class="container">
-            <div class="section-header">
-                <h2>Documentation</h2>
-                <p>Everything you need to know</p>
+            <div class="section-header fade-in-up">
+                <span class="section-tag">Documentation</span>
+                <h2>Everything you need to know</h2>
+                <p>Configuration, commands, and more</p>
             </div>
             <div class="docs-grid">
-                <div class="docs-card">
-                    <h3>Configuration</h3>
+                <div class="docs-card fade-in-up delay-1">
+                    <div class="docs-card-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                        <h3>Configuration</h3>
+                    </div>
                     <table class="config-table">
                         <thead>
                             <tr>
                                 <th>Variable</th>
                                 <th>Required</th>
-                                <th>Description</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td><code>TELEGRAM_BOT_TOKEN</code></td>
-                                <td>Yes</td>
-                                <td>Your Telegram bot API token</td>
+                                <td><span class="required">Yes</span></td>
                             </tr>
                             <tr>
                                 <td><code>ALLOWED_USER_IDS</code></td>
-                                <td>Yes</td>
-                                <td>Comma-separated user IDs</td>
+                                <td><span class="required">Yes</span></td>
                             </tr>
                             <tr>
                                 <td><code>SCREENSHOT_OUTPUT_DIR</code></td>
-                                <td>No</td>
-                                <td>Screenshot directory (default: ./screenshots)</td>
+                                <td><span class="optional">No</span></td>
                             </tr>
                             <tr>
                                 <td><code>INPUT_IMAGE_DIR</code></td>
-                                <td>No</td>
-                                <td>Image directory (default: ./inputs)</td>
+                                <td><span class="optional">No</span></td>
                             </tr>
                             <tr>
                                 <td><code>SESSION_IDLE_TIMEOUT_MS</code></td>
-                                <td>No</td>
-                                <td>Idle timeout (default: 1800000 / 30 min)</td>
+                                <td><span class="optional">No</span></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <div class="docs-card">
-                    <h3>Telegram Commands</h3>
+                <div class="docs-card fade-in-up delay-2">
+                    <div class="docs-card-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 17l6-6-6-6M12 19h8"/>
+                        </svg>
+                        <h3>Commands</h3>
+                    </div>
                     <div class="commands-list">
                         <div class="command">
                             <code>/start</code>
-                            <span>Initialize the bridge and start a Claude session</span>
+                            <span>Initialize and start session</span>
                         </div>
                         <div class="command">
                             <code>/screenshot</code>
                             <span>List available displays</span>
                         </div>
                         <div class="command">
-                            <code>/screenshot &lt;n&gt;</code>
-                            <span>Capture display n and send to Telegram</span>
+                            <code>/screenshot n</code>
+                            <span>Capture display n</span>
                         </div>
                         <div class="command">
                             <code>/kill</code>
-                            <span>Terminate the current Claude session</span>
+                            <span>Terminate session</span>
                         </div>
                     </div>
-                    <p class="docs-note">All other messages are forwarded directly to Claude Code, including Claude's native slash commands.</p>
+                    <p class="docs-note">All other messages are forwarded directly to Claude Code.</p>
                 </div>
-                <div class="docs-card">
-                    <h3>Image Handling</h3>
+                <div class="docs-card fade-in-up delay-3">
+                    <div class="docs-card-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="M21 15l-5-5L5 21"/>
+                        </svg>
+                        <h3>Image Handling</h3>
+                    </div>
                     <ul class="docs-list">
-                        <li>Send any image to the bot (as photo or document)</li>
-                        <li>The image is saved locally to the input directory</li>
-                        <li>Claude is notified with the file path</li>
-                        <li>Add a caption to provide context for Claude</li>
+                        <li>Send any image to the bot</li>
+                        <li>Image saved to input directory</li>
+                        <li>Claude notified with file path</li>
+                        <li>Add caption for context</li>
                     </ul>
                 </div>
-                <div class="docs-card">
-                    <h3>Session Management</h3>
+                <div class="docs-card fade-in-up delay-4">
+                    <div class="docs-card-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <h3>Sessions</h3>
+                    </div>
                     <ul class="docs-list">
-                        <li>One Telegram chat = One Claude Code PTY session</li>
-                        <li>Sessions timeout after 30 minutes of inactivity</li>
-                        <li>Use <code>/kill</code> to manually terminate</li>
-                        <li>New session starts automatically on next message</li>
+                        <li>One chat = One PTY session</li>
+                        <li>30 minute idle timeout</li>
+                        <li>Use /kill to terminate</li>
+                        <li>Auto-restart on next message</li>
                     </ul>
                 </div>
             </div>
@@ -359,30 +510,68 @@ export ALLOWED_USER_IDS="your-user-id"</code>
 
     <section class="requirements">
         <div class="container">
-            <div class="section-header">
-                <h2>Requirements</h2>
-                <p>What you need to get started</p>
+            <div class="section-header fade-in-up">
+                <span class="section-tag">Requirements</span>
+                <h2>What you need</h2>
+                <p>Prerequisites for running Claudegram</p>
             </div>
             <div class="requirements-grid">
-                <div class="requirement">
-                    <div class="req-icon">🍎</div>
+                <div class="requirement fade-in-up delay-1">
+                    <div class="req-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                    </div>
                     <h4>macOS / Unix</h4>
-                    <p>Windows is not supported</p>
+                    <p>Linux or macOS required</p>
                 </div>
-                <div class="requirement">
-                    <div class="req-icon">📦</div>
+                <div class="requirement fade-in-up delay-2">
+                    <div class="req-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
                     <h4>Node.js 18+</h4>
-                    <p>Modern JavaScript runtime</p>
+                    <p>Modern JS runtime</p>
                 </div>
-                <div class="requirement">
-                    <div class="req-icon">🤖</div>
+                <div class="requirement fade-in-up delay-3">
+                    <div class="req-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 17l6-6-6-6M12 19h8"/>
+                        </svg>
+                    </div>
                     <h4>Claude CLI</h4>
                     <p>brew install claude</p>
                 </div>
-                <div class="requirement">
-                    <div class="req-icon">📱</div>
+                <div class="requirement fade-in-up delay-4">
+                    <div class="req-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+                        </svg>
+                    </div>
                     <h4>Telegram Bot</h4>
-                    <p>Create via @BotFather</p>
+                    <p>Via @BotFather</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content fade-in-up">
+                <h2>Ready to get started?</h2>
+                <p>Start controlling Claude Code from your phone in minutes.</p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/Nicolas-Arsenault/claudegram" class="btn btn-primary" target="_blank">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        View on GitHub
+                    </a>
+                    <a href="#installation" class="btn btn-secondary">Installation Guide</a>
                 </div>
             </div>
         </div>
@@ -393,7 +582,9 @@ export ALLOWED_USER_IDS="your-user-id"</code>
             <div class="footer-content">
                 <div class="footer-brand">
                     <a href="#" class="logo">
-                        <span class="logo-icon">⌘</span>
+                        <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                        </svg>
                         <span>Claudegram</span>
                     </a>
                     <p>Control Claude Code from anywhere.</p>
