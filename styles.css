@@ -307,6 +307,192 @@ code {
     margin-top: 8px;
 }
 
+/* Devices Container */
+.devices-container {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+}
+
+.devices-container .terminal-window {
+    flex: 1;
+    max-width: 420px;
+}
+
+/* iPhone Mockup */
+.iphone-mockup {
+    position: absolute;
+    right: -30px;
+    bottom: -40px;
+    z-index: 10;
+}
+
+.iphone-frame {
+    width: 220px;
+    height: 450px;
+    background: #1a1a1a;
+    border-radius: 36px;
+    padding: 8px;
+    box-shadow:
+        0 0 0 2px #333,
+        0 0 0 4px #1a1a1a,
+        var(--shadow-lg),
+        0 30px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.iphone-notch {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 24px;
+    background: #1a1a1a;
+    border-radius: 0 0 16px 16px;
+    z-index: 20;
+}
+
+.iphone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--color-bg);
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+/* Telegram App UI */
+.telegram-app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #0e1621;
+}
+
+.telegram-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 36px 12px 12px;
+    background: #17212b;
+    border-bottom: 1px solid #0e1621;
+}
+
+.telegram-back {
+    color: #6ab2f2;
+    font-size: 1.4rem;
+    font-weight: 300;
+}
+
+.telegram-avatar {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #a855f7 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+}
+
+.telegram-info {
+    flex: 1;
+}
+
+.telegram-name {
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.telegram-status {
+    color: #6ab2f2;
+    font-size: 0.7rem;
+}
+
+.telegram-messages {
+    flex: 1;
+    padding: 12px 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    position: relative;
+}
+
+.message.sent {
+    align-self: flex-end;
+    background: #2b5278;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message.received {
+    align-self: flex-start;
+    background: #182533;
+    color: white;
+    border-bottom-left-radius: 4px;
+}
+
+.message-text {
+    word-break: break-word;
+}
+
+.message-text code {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+}
+
+.message-time {
+    font-size: 0.55rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: right;
+    margin-top: 2px;
+}
+
+.telegram-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: #17212b;
+    border-top: 1px solid #0e1621;
+}
+
+.input-field {
+    flex: 1;
+    background: #242f3d;
+    border-radius: 16px;
+    padding: 8px 12px;
+    font-size: 0.7rem;
+    color: #7e8b99;
+}
+
+.input-send {
+    width: 28px;
+    height: 28px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.9rem;
+}
+
 /* Section Header */
 .section-header {
     text-align: center;
@@ -704,8 +890,36 @@ code {
     }
 
     .hero-visual {
-        max-width: 500px;
+        max-width: 600px;
         margin: 0 auto;
+    }
+
+    .devices-container {
+        justify-content: center;
+    }
+
+    .devices-container .terminal-window {
+        max-width: 380px;
+    }
+
+    .iphone-mockup {
+        right: -20px;
+        bottom: -30px;
+    }
+
+    .iphone-frame {
+        width: 180px;
+        height: 370px;
+        border-radius: 30px;
+    }
+
+    .iphone-notch {
+        width: 65px;
+        height: 20px;
+    }
+
+    .iphone-screen {
+        border-radius: 24px;
     }
 
     .features-grid {
@@ -739,6 +953,39 @@ code {
 
     .hero {
         padding: 120px 0 60px;
+    }
+
+    .devices-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .devices-container .terminal-window {
+        max-width: 100%;
+        order: 2;
+    }
+
+    .iphone-mockup {
+        position: relative;
+        right: 0;
+        bottom: 0;
+        order: 1;
+    }
+
+    .iphone-frame {
+        width: 200px;
+        height: 410px;
+        border-radius: 34px;
+    }
+
+    .iphone-notch {
+        width: 75px;
+        height: 22px;
+    }
+
+    .iphone-screen {
+        border-radius: 26px;
     }
 
     .features-grid {
