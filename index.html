@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claudegram - Control Claude Code from Telegram</title>
+    <meta name="description" content="A powerful bridge connecting Claude Code terminal sessions to Telegram with full PTY support.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">⌘</span>
+                <span>Claudegram</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#installation">Install</a>
+                <a href="#docs">Docs</a>
+                <a href="https://github.com/Nicolas-Arsenault/claudegram" class="btn btn-outline" target="_blank">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">Open Source</div>
+                <h1>Control Claude Code<br>from <span class="highlight">Telegram</span></h1>
+                <p class="hero-description">
+                    A powerful bridge that connects your Claude Code terminal to Telegram.
+                    Full PTY support, native commands, image sharing, and screenshots — all from your phone.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#installation" class="btn btn-primary">Get Started</a>
+                    <a href="https://github.com/Nicolas-Arsenault/claudegram" class="btn btn-secondary" target="_blank">
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span class="terminal-title">claudegram</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line">
+                            <span class="prompt">$</span> claudegram start
+                        </div>
+                        <div class="terminal-line output">
+                            <span class="success">✓</span> Configuration loaded
+                        </div>
+                        <div class="terminal-line output">
+                            <span class="success">✓</span> Telegram bot connected
+                        </div>
+                        <div class="terminal-line output">
+                            <span class="success">✓</span> Claude Code session ready
+                        </div>
+                        <div class="terminal-line output dim">
+                            Waiting for messages...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Everything you need</h2>
+                <p>Full terminal fidelity with the convenience of Telegram</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⌨️</div>
+                    <h3>Full PTY Support</h3>
+                    <p>Real pseudo-terminal connection. Interactive prompts, ANSI colors, progress indicators — everything works.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Native Commands</h3>
+                    <p>All Claude slash commands forwarded verbatim. No re-implementation, no limitations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖼️</div>
+                    <h3>Image Input</h3>
+                    <p>Send images from Telegram directly to Claude. Perfect for UI reviews and visual debugging.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <h3>Screenshots</h3>
+                    <p>Capture your screen remotely and receive it in Telegram. Multi-display support included.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Access</h3>
+                    <p>User ID whitelist ensures only authorized users can access your Claude sessions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Minimal Setup</h3>
+                    <p>No database, no web UI, no cloud dependency. Just one process, instant setup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="architecture">
+        <div class="container">
+            <div class="section-header">
+                <h2>How it works</h2>
+                <p>Simple, transparent architecture</p>
+            </div>
+            <div class="architecture-diagram">
+                <div class="arch-node">
+                    <div class="arch-icon">📱</div>
+                    <div class="arch-label">Telegram</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node highlight">
+                    <div class="arch-icon">⌘</div>
+                    <div class="arch-label">Claudegram</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">
+                    <div class="arch-icon">💻</div>
+                    <div class="arch-label">Claude Code</div>
+                </div>
+            </div>
+            <div class="architecture-details">
+                <div class="arch-detail">
+                    <h4>Telegram acts as:</h4>
+                    <ul>
+                        <li>Remote keyboard</li>
+                        <li>Terminal output viewer</li>
+                        <li>Image sender/receiver</li>
+                    </ul>
+                </div>
+                <div class="arch-detail">
+                    <h4>Claudegram provides:</h4>
+                    <ul>
+                        <li>PTY session management</li>
+                        <li>Screenshot capture</li>
+                        <li>Access control</li>
+                    </ul>
+                </div>
+                <div class="arch-detail">
+                    <h4>Claude Code runs:</h4>
+                    <ul>
+                        <li>Unchanged</li>
+                        <li>Full functionality</li>
+                        <li>Native experience</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="installation" class="installation">
+        <div class="container">
+            <div class="section-header">
+                <h2>Installation</h2>
+                <p>Up and running in minutes</p>
+            </div>
+            <div class="install-steps">
+                <div class="install-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Clone the repository</h3>
+                        <div class="code-block">
+                            <code>git clone https://github.com/Nicolas-Arsenault/claudegram.git</code>
+                            <button class="copy-btn" data-copy="git clone https://github.com/Nicolas-Arsenault/claudegram.git">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="install-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Install dependencies</h3>
+                        <div class="code-block">
+                            <code>cd claudegram && npm install</code>
+                            <button class="copy-btn" data-copy="cd claudegram && npm install">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="install-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Configure environment</h3>
+                        <div class="code-block">
+                            <code>export TELEGRAM_BOT_TOKEN="your-token"
+export ALLOWED_USER_IDS="your-user-id"</code>
+                            <button class="copy-btn" data-copy='export TELEGRAM_BOT_TOKEN="your-token"&#10;export ALLOWED_USER_IDS="your-user-id"'>Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="install-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Build and start</h3>
+                        <div class="code-block">
+                            <code>npm run build && npm start</code>
+                            <button class="copy-btn" data-copy="npm run build && npm start">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="docs" class="docs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Documentation</h2>
+                <p>Everything you need to know</p>
+            </div>
+            <div class="docs-grid">
+                <div class="docs-card">
+                    <h3>Configuration</h3>
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Variable</th>
+                                <th>Required</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>TELEGRAM_BOT_TOKEN</code></td>
+                                <td>Yes</td>
+                                <td>Your Telegram bot API token</td>
+                            </tr>
+                            <tr>
+                                <td><code>ALLOWED_USER_IDS</code></td>
+                                <td>Yes</td>
+                                <td>Comma-separated user IDs</td>
+                            </tr>
+                            <tr>
+                                <td><code>SCREENSHOT_OUTPUT_DIR</code></td>
+                                <td>No</td>
+                                <td>Screenshot directory (default: ./screenshots)</td>
+                            </tr>
+                            <tr>
+                                <td><code>INPUT_IMAGE_DIR</code></td>
+                                <td>No</td>
+                                <td>Image directory (default: ./inputs)</td>
+                            </tr>
+                            <tr>
+                                <td><code>SESSION_IDLE_TIMEOUT_MS</code></td>
+                                <td>No</td>
+                                <td>Idle timeout (default: 1800000 / 30 min)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="docs-card">
+                    <h3>Telegram Commands</h3>
+                    <div class="commands-list">
+                        <div class="command">
+                            <code>/start</code>
+                            <span>Initialize the bridge and start a Claude session</span>
+                        </div>
+                        <div class="command">
+                            <code>/screenshot</code>
+                            <span>List available displays</span>
+                        </div>
+                        <div class="command">
+                            <code>/screenshot &lt;n&gt;</code>
+                            <span>Capture display n and send to Telegram</span>
+                        </div>
+                        <div class="command">
+                            <code>/kill</code>
+                            <span>Terminate the current Claude session</span>
+                        </div>
+                    </div>
+                    <p class="docs-note">All other messages are forwarded directly to Claude Code, including Claude's native slash commands.</p>
+                </div>
+                <div class="docs-card">
+                    <h3>Image Handling</h3>
+                    <ul class="docs-list">
+                        <li>Send any image to the bot (as photo or document)</li>
+                        <li>The image is saved locally to the input directory</li>
+                        <li>Claude is notified with the file path</li>
+                        <li>Add a caption to provide context for Claude</li>
+                    </ul>
+                </div>
+                <div class="docs-card">
+                    <h3>Session Management</h3>
+                    <ul class="docs-list">
+                        <li>One Telegram chat = One Claude Code PTY session</li>
+                        <li>Sessions timeout after 30 minutes of inactivity</li>
+                        <li>Use <code>/kill</code> to manually terminate</li>
+                        <li>New session starts automatically on next message</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="requirements">
+        <div class="container">
+            <div class="section-header">
+                <h2>Requirements</h2>
+                <p>What you need to get started</p>
+            </div>
+            <div class="requirements-grid">
+                <div class="requirement">
+                    <div class="req-icon">🍎</div>
+                    <h4>macOS / Unix</h4>
+                    <p>Windows is not supported</p>
+                </div>
+                <div class="requirement">
+                    <div class="req-icon">📦</div>
+                    <h4>Node.js 18+</h4>
+                    <p>Modern JavaScript runtime</p>
+                </div>
+                <div class="requirement">
+                    <div class="req-icon">🤖</div>
+                    <h4>Claude CLI</h4>
+                    <p>brew install claude</p>
+                </div>
+                <div class="requirement">
+                    <div class="req-icon">📱</div>
+                    <h4>Telegram Bot</h4>
+                    <p>Create via @BotFather</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">⌘</span>
+                        <span>Claudegram</span>
+                    </a>
+                    <p>Control Claude Code from anywhere.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Project</h4>
+                        <a href="https://github.com/Nicolas-Arsenault/claudegram" target="_blank">GitHub</a>
+                        <a href="https://github.com/Nicolas-Arsenault/claudegram/issues" target="_blank">Issues</a>
+                        <a href="https://github.com/Nicolas-Arsenault/claudegram/releases" target="_blank">Releases</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Docs</h4>
+                        <a href="#installation">Installation</a>
+                        <a href="#docs">Configuration</a>
+                        <a href="#docs">Commands</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>MIT License</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
