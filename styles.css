@@ -159,16 +159,6 @@ code {
     to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes messageIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
 
 .fade-in-up {
     opacity: 0;
@@ -395,13 +385,6 @@ code {
     gap: 16px;
 }
 
-/* Devices Container */
-.devices-container {
-    position: relative;
-    display: flex;
-    justify-content: center;
-}
-
 /* Terminal Window */
 .terminal-window {
     background: var(--color-bg-secondary);
@@ -410,8 +393,10 @@ code {
     overflow: hidden;
     box-shadow:
         0 0 0 1px rgba(255, 255, 255, 0.05),
-        0 20px 50px rgba(0, 0, 0, 0.5);
-    max-width: 440px;
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 100px var(--color-primary-glow);
+    width: 100%;
+    max-width: 520px;
     animation: float 6s ease-in-out infinite;
 }
 
@@ -495,180 +480,6 @@ code {
 .cursor-blink {
     animation: blink 1s step-end infinite;
     color: var(--color-primary);
-}
-
-/* iPhone Mockup */
-.iphone-mockup {
-    position: absolute;
-    right: -40px;
-    bottom: -50px;
-    z-index: 10;
-    animation: float 6s ease-in-out infinite;
-    animation-delay: -3s;
-}
-
-.iphone-frame {
-    width: 240px;
-    height: 490px;
-    background: linear-gradient(145deg, #2a2a2e 0%, #1a1a1c 100%);
-    border-radius: 44px;
-    padding: 10px;
-    box-shadow:
-        inset 0 0 0 2px rgba(255, 255, 255, 0.1),
-        0 30px 60px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(0, 0, 0, 0.5);
-    position: relative;
-}
-
-.iphone-notch {
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 90px;
-    height: 28px;
-    background: #1a1a1c;
-    border-radius: 0 0 20px 20px;
-    z-index: 20;
-}
-
-.iphone-screen {
-    width: 100%;
-    height: 100%;
-    background: #0e1621;
-    border-radius: 34px;
-    overflow: hidden;
-}
-
-/* Telegram App UI */
-.telegram-app {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.telegram-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 40px 14px 14px;
-    background: linear-gradient(180deg, #1c2836 0%, #17212b 100%);
-}
-
-.telegram-back {
-    color: #6ab2f2;
-}
-
-.telegram-avatar {
-    width: 36px;
-    height: 36px;
-    background: linear-gradient(135deg, var(--color-primary) 0%, #ec4899 100%);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: white;
-}
-
-.telegram-info {
-    flex: 1;
-}
-
-.telegram-name {
-    color: white;
-    font-size: 0.9375rem;
-    font-weight: 500;
-}
-
-.telegram-status {
-    color: #6ab2f2;
-    font-size: 0.75rem;
-}
-
-.telegram-messages {
-    flex: 1;
-    padding: 14px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    overflow: hidden;
-}
-
-.message {
-    max-width: 85%;
-    padding: 8px 12px;
-    border-radius: 16px;
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    opacity: 0;
-}
-
-.msg-1 { animation: messageIn 0.4s ease forwards 3s; }
-.msg-2 { animation: messageIn 0.4s ease forwards 3.4s; }
-.msg-3 { animation: messageIn 0.4s ease forwards 3.8s; }
-.msg-4 { animation: messageIn 0.4s ease forwards 4.2s; }
-
-.message.sent {
-    align-self: flex-end;
-    background: linear-gradient(135deg, #2b5278 0%, #1e3a52 100%);
-    color: white;
-    border-bottom-right-radius: 4px;
-}
-
-.message.received {
-    align-self: flex-start;
-    background: #182533;
-    color: white;
-    border-bottom-left-radius: 4px;
-}
-
-.message-text {
-    word-break: break-word;
-}
-
-.message-text code {
-    background: rgba(0, 0, 0, 0.3);
-    color: #7dd3fc;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 0.75rem;
-}
-
-.message-time {
-    font-size: 0.625rem;
-    color: rgba(255, 255, 255, 0.4);
-    text-align: right;
-    margin-top: 4px;
-}
-
-.telegram-input {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    background: #17212b;
-}
-
-.input-field {
-    flex: 1;
-    background: #242f3d;
-    border-radius: 20px;
-    padding: 10px 16px;
-    font-size: 0.8125rem;
-    color: #7e8b99;
-}
-
-.input-send {
-    width: 36px;
-    height: 36px;
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
 }
 
 /* Section Styles */
@@ -1307,36 +1118,12 @@ section {
     }
 
     .hero-visual {
-        max-width: 550px;
-        margin: 0 auto;
-    }
-
-    .devices-container {
+        display: flex;
         justify-content: center;
     }
 
     .terminal-window {
-        max-width: 380px;
-    }
-
-    .iphone-mockup {
-        right: -30px;
-        bottom: -40px;
-    }
-
-    .iphone-frame {
-        width: 200px;
-        height: 410px;
-        border-radius: 38px;
-    }
-
-    .iphone-notch {
-        width: 75px;
-        height: 24px;
-    }
-
-    .iphone-screen {
-        border-radius: 30px;
+        max-width: 480px;
     }
 
     .features-grid {
@@ -1382,39 +1169,9 @@ section {
         padding: 120px 0 80px;
     }
 
-    .devices-container {
-        flex-direction: column;
-        align-items: center;
-        gap: 40px;
-    }
-
     .terminal-window {
         max-width: 100%;
-        order: 2;
         animation: none;
-    }
-
-    .iphone-mockup {
-        position: relative;
-        right: 0;
-        bottom: 0;
-        order: 1;
-        animation: none;
-    }
-
-    .iphone-frame {
-        width: 220px;
-        height: 450px;
-        border-radius: 42px;
-    }
-
-    .iphone-notch {
-        width: 85px;
-        height: 26px;
-    }
-
-    .iphone-screen {
-        border-radius: 32px;
     }
 
     .features-grid {
