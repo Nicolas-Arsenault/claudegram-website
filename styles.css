@@ -732,9 +732,131 @@ section {
     border-radius: 50%;
 }
 
+/* Bot Setup */
+.bot-setup {
+    background: var(--color-bg-secondary);
+}
+
+.setup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.setup-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition);
+}
+
+.setup-card:hover {
+    border-color: var(--color-border-hover);
+    transform: translateY(-4px);
+}
+
+.setup-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 28px;
+    background: var(--color-bg-tertiary);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.setup-number {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px var(--color-primary-glow);
+}
+
+.setup-card-header h3 {
+    color: var(--color-text);
+    font-size: 1.125rem;
+}
+
+.setup-card-body {
+    padding: 28px;
+}
+
+.setup-instructions {
+    margin-bottom: 24px;
+}
+
+.setup-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.step-bullet {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    margin-top: 8px;
+    background: var(--color-primary);
+    border-radius: 50%;
+}
+
+.setup-step code {
+    font-size: 0.875rem;
+}
+
+.setup-step strong {
+    color: var(--color-text);
+}
+
+.setup-preview {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.chat-bubble {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+}
+
+.chat-bubble:last-child {
+    margin-bottom: 0;
+}
+
+.chat-bubble.bot {
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-secondary);
+    border-bottom-left-radius: 4px;
+    max-width: 85%;
+}
+
+.chat-bubble.token {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.1) 100%);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: var(--color-primary-light);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    border-bottom-left-radius: 4px;
+    max-width: 85%;
+}
+
 /* Installation */
 .installation {
-    background: var(--color-bg-secondary);
+    background: var(--color-bg);
 }
 
 .install-steps {
@@ -1140,6 +1262,10 @@ section {
     }
 
     .architecture-details {
+        grid-template-columns: 1fr;
+    }
+
+    .setup-grid {
         grid-template-columns: 1fr;
     }
 

@@ -24,7 +24,7 @@
             <div class="nav-links">
                 <a href="#features">Features</a>
                 <a href="#how-it-works">How it works</a>
-                <a href="#installation">Install</a>
+                <a href="#bot-setup">Setup</a>
                 <a href="#docs">Docs</a>
                 <a href="https://github.com/Nicolas-Arsenault/claudegram" class="btn btn-outline" target="_blank">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -279,6 +279,90 @@
         </div>
     </section>
 
+    <section id="bot-setup" class="bot-setup">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <span class="section-tag">Setup</span>
+                <h2>Create your Telegram bot</h2>
+                <p>Get your bot token and user ID in two steps</p>
+            </div>
+            <div class="setup-grid">
+                <div class="setup-card fade-in-up delay-1">
+                    <div class="setup-card-header">
+                        <div class="setup-number">1</div>
+                        <h3>Create a Bot</h3>
+                    </div>
+                    <div class="setup-card-body">
+                        <div class="setup-instructions">
+                            <div class="setup-step">
+                                <span class="step-bullet"></span>
+                                <span>Open Telegram and search for <code>@BotFather</code></span>
+                            </div>
+                            <div class="setup-step">
+                                <span class="step-bullet"></span>
+                                <span>Send <code>/newbot</code> to start</span>
+                            </div>
+                            <div class="setup-step">
+                                <span class="step-bullet"></span>
+                                <span>Choose a display name (e.g., "My Claudegram")</span>
+                            </div>
+                            <div class="setup-step">
+                                <span class="step-bullet"></span>
+                                <span>Choose a username ending in <code>bot</code></span>
+                            </div>
+                            <div class="setup-step">
+                                <span class="step-bullet"></span>
+                                <span>Save the <strong>bot token</strong> BotFather gives you</span>
+                            </div>
+                        </div>
+                        <div class="setup-preview">
+                            <div class="chat-bubble bot">
+                                Done! Use this token to access the HTTP API:
+                            </div>
+                            <div class="chat-bubble token">
+                                123456789:ABCdef...xyz
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="setup-card fade-in-up delay-2">
+                    <div class="setup-card-header">
+                        <div class="setup-number">2</div>
+                        <h3>Get Your User ID</h3>
+                    </div>
+                    <div class="setup-card-body">
+                        <div class="setup-instructions">
+                            <div class="setup-step">
+                                <span class="step-bullet"></span>
+                                <span>Search for <code>@userinfobot</code> on Telegram</span>
+                            </div>
+                            <div class="setup-step">
+                                <span class="step-bullet"></span>
+                                <span>Start a chat and send any message</span>
+                            </div>
+                            <div class="setup-step">
+                                <span class="step-bullet"></span>
+                                <span>The bot replies with your <strong>user ID</strong></span>
+                            </div>
+                            <div class="setup-step">
+                                <span class="step-bullet"></span>
+                                <span>Add this ID to <code>ALLOWED_USER_IDS</code></span>
+                            </div>
+                        </div>
+                        <div class="setup-preview">
+                            <div class="chat-bubble bot">
+                                Your user ID:
+                            </div>
+                            <div class="chat-bubble token">
+                                123456789
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="installation" class="installation">
         <div class="container">
             <div class="section-header fade-in-up">
@@ -409,15 +493,15 @@ export ALLOWED_USER_IDS="your-user-id"</code>
                     <div class="commands-list">
                         <div class="command">
                             <code>/start</code>
-                            <span>Initialize and start session</span>
+                            <span>Create new Claude session</span>
+                        </div>
+                        <div class="command">
+                            <code>/status</code>
+                            <span>Check session state</span>
                         </div>
                         <div class="command">
                             <code>/screenshot</code>
-                            <span>List available displays</span>
-                        </div>
-                        <div class="command">
-                            <code>/screenshot n</code>
-                            <span>Capture display n</span>
+                            <span>List displays or capture</span>
                         </div>
                         <div class="command">
                             <code>/kill</code>
@@ -451,10 +535,10 @@ export ALLOWED_USER_IDS="your-user-id"</code>
                         <h3>Sessions</h3>
                     </div>
                     <ul class="docs-list">
-                        <li>One chat = One PTY session</li>
-                        <li>30 minute idle timeout</li>
-                        <li>Use /kill to terminate</li>
-                        <li>Auto-restart on next message</li>
+                        <li>Use /start to create session</li>
+                        <li>Context retained within session</li>
+                        <li>3 hour idle timeout</li>
+                        <li>New sessions start fresh</li>
                     </ul>
                 </div>
             </div>
