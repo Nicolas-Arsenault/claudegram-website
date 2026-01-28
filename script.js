@@ -8,7 +8,31 @@ document.addEventListener('DOMContentLoaded', () => {
     initCopyButtons();
     initSmoothScroll();
     initNavbarScroll();
+    initMobileMenu();
 });
+
+/**
+ * Initialize mobile hamburger menu
+ */
+function initMobileMenu() {
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (!menuBtn || !navLinks) return;
+
+    menuBtn.addEventListener('click', () => {
+        menuBtn.classList.toggle('active');
+        navLinks.classList.toggle('mobile-open');
+    });
+
+    // Close menu when clicking a link
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menuBtn.classList.remove('active');
+            navLinks.classList.remove('mobile-open');
+        });
+    });
+}
 
 /**
  * Initialize scroll-triggered animations using Intersection Observer
